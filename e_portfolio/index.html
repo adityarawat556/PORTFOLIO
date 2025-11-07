@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional E-Portfolio with Gemini AI</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind and Font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #d1d5db; /* gray-300 */
+        }
+        /* Custom scrollbar for better aesthetics */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #4f46e5; /* indigo-600 */
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #374151; /* gray-700 */
+            border-radius: 4px;
+        }
+        .learning-item-container {
+            max-height: 24rem; /* h-96 equivalent */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 min-h-screen p-4 sm:p-8">
+
+    <div class="max-w-6xl mx-auto space-y-12">
+
+        <!-- Header & Introduction -->
+        <header class="text-center py-10 bg-gray-800 rounded-xl shadow-2xl">
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-indigo-400 mb-2">My Professional E-Portfolio</h1>
+            <p class="text-xl text-gray-400">Showcasing My Learning and Achievements</p>
+        </header>
+
+        <!-- 2: 1 Minute Self Introduction Video + TTS Feature -->
+        <section class="bg-gray-800 p-6 sm:p-8 rounded-xl shadow-lg">
+            <h2 class="text-3xl font-semibold mb-6 border-b border-indigo-500 pb-2 text-white">2. 1-Minute Self-Introduction Video (In Uniform)</h2>
+            
+            <div class="aspect-video w-full max-w-4xl mx-auto bg-gray-700 rounded-lg overflow-hidden flex items-center justify-center border-4 border-indigo-600 mb-6">
+                <!-- Video player replaces the placeholder -->
+                <video id="videoPlayer" class="w-full h-full" controls>
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <!-- Video Upload Button -->
+            <div class="text-center mt-6">
+                <label for="videoUpload" class="cursor-pointer px-6 py-3 bg-indigo-600 text-white font-bold rounded-lg shadow-md hover:bg-indigo-700 transition duration-300 inline-flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                    Upload Your 1-Min Video
+                </label>
+                <input type="file" id="videoUpload" class="hidden" accept="video/*">
+            </div>
+
+            <!-- Gemini TTS Feature -->
+            <div class="text-center mt-6">
+                <button id="ttsButton" onclick="readIntroduction()" 
+                        class="px-6 py-3 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition duration-300 disabled:opacity-50 flex items-center justify-center mx-auto">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 12c0 2.21-1.79 4-4 4H5V8h5c2.21 0 4 1.79 4 4zm-4-2H7v4h3c1.1 0 2-.9 2-2s-.9-2-2-2zM20 5v14h-2V5h2z"/></svg>
+                    Read Introduction Aloud ✨
+                </button>
+                <audio id="ttsAudioPlayer" controls class="mt-4 hidden mx-auto w-full max-w-sm"></audio>
+                <p id="ttsStatus" class="text-sm text-yellow-400 mt-2 hidden">Loading audio...</p>
+            </div>
+            
+        </section>
+
+
+        <!-- 1: 50 Learnings from Labs + LLM Feature -->
+        <section class="bg-gray-800 p-6 sm:p-8 rounded-xl shadow-lg">
+            <h2 class="text-3xl font-semibold mb-6 border-b border-indigo-500 pb-2 text-white">1. 50 Key Learnings from Labs/Practicals</h2>
+            <p class="text-gray-400 mb-4">A documented list of the core concepts, skills, and insights gained during practical sessions.</p>
+            
+            <!-- New Controls for Learnings Editor & Analysis -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                <button id="analyzeButton" onclick="analyzeLearnings()" 
+                        class="px-6 py-3 bg-indigo-600 text-white font-bold rounded-lg shadow-md hover:bg-indigo-700 transition duration-300 disabled:opacity-50 flex items-center justify-center sm:w-auto">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M18 10h-1m.364 4.364l-.707-.707M12 20v-1m-6.364-1.636l.707-.707M6 10H5m-.364-4.364l.707.707M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Analyze Learnings & Generate Summary ✨
+                </button>
+                <button id="toggleLearningsEditor" onclick="toggleEditor()"
+                        class="px-6 py-3 bg-gray-600 text-white font-bold rounded-lg shadow-md hover:bg-gray-700 transition duration-300 flex items-center justify-center sm:w-auto">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    Add/Edit Your Learnings
+                </button>
+            </div>
+            
+            <!-- Collapsible Editor for Learnings -->
+            <div id="learningsEditor" class="hidden mb-6">
+                <label for="learningsInput" class="block text-sm font-medium text-gray-300 mb-2">Paste your learnings below (one per line):</label>
+                <textarea id="learningsInput" rows="10" class="w-full p-3 bg-gray-900 border border-gray-600 rounded-lg text-gray-300 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Example: Mastering the configuration of network subnetting protocols (Lab 1)">1. Mastering the configuration of network subnetting protocols (Lab 1)
+2. Gained proficiency in basic circuit analysis using Kirchhoff's laws (Lab 2)
+3. Deep understanding of Python dictionary and list comprehensions (Lab 3)
+4. Implemented a simple database schema using normalized forms (Lab 4)
+5. Calibrated and used an oscilloscope to measure AC voltage signals (Lab 5)
+6. Developed troubleshooting skills for common software compilation errors (Lab 6)
+7. Successfully performed serial data transmission tests (Lab 7)
+8. Analyzed and interpreted data from a motion sensor array (Lab 8)</textarea>
+                <button onclick="saveLearnings()" class="mt-4 px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition duration-300">
+                    Save and Display Learnings
+                </button>
+            </div>
+
+            <!-- LLM Output Area -->
+            <div id="summaryOutput" class="p-4 bg-gray-700 rounded-lg mb-6 hidden">
+                <h3 class="text-xl font-bold text-white mb-3 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-7-9a1 1 0 011-1h.5a1 1 0 011 1v.5a1 1 0 01-1 1H4a1 1 0 01-1-1v-.5zM15 9a1 1 0 011-1h.5a1 1 0 011 1v.5a1 1 0 01-1 1H16a1 1 0 01-1-1v-.5z" clip-rule="evenodd"></path></svg>
+                    Professional Skills Summary
+                </h3>
+                <p id="loadingIndicator" class="text-sm text-yellow-400 hidden">Analyzing 50 learnings, please wait...</p>
+                <div id="summaryText" class="text-gray-300 whitespace-pre-line"></div>
+                <div id="summarySources" class="mt-4 text-xs text-gray-500"></div>
+            </div>
+            
+            <!-- Learnings List Container (will be populated by JS) -->
+            <div id="learningsStatus" class="text-green-400 mb-4"></div>
+            <div class="learning-item-container overflow-y-auto pr-2 custom-scrollbar">
+                <!-- Updated grid class to include lg:grid-cols-3 for desktop view -->
+                <div id="learnings-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Learnings will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Document and Link Repository (3, 4, 5) -->
+        <section class="bg-gray-800 p-6 sm:p-8 rounded-xl shadow-lg">
+            <h2 class="text-3xl font-semibold mb-6 border-b border-indigo-500 pb-2 text-white">Essential Documents & External Links</h2>
+            <p class="text-gray-400 mb-8">Access my professional profile and submitted assignments below. **(Upload/Link features added)**</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- 4: LinkedIn Profile Link (Updated to use URL input) -->
+                <div class="bg-gray-700 p-6 rounded-lg text-center transition duration-300 hover:scale-[1.02] shadow-xl">
+                    <h3 class="text-xl font-bold text-white mb-4">4. LinkedIn Profile</h3>
+                    <p class="text-gray-400 mb-4 text-sm" id="linkedinStatus">Using placeholder link. Paste your URL below.</p>
+                    <a href="https://linkedin.com/in/yourprofile" id="linkedinLink" target="_blank" class="inline-flex items-center justify-center w-full px-4 py-3 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 transition duration-300 mb-4">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.529v-5.592c0-1.336-.027-3.064-1.867-3.064-1.866 0-2.153 1.458-2.153 2.969v5.687h-3.53v-9.183h3.38v1.652h.047c.473-.898 1.623-1.867 3.32-1.867 3.55 0 4.204 2.339 4.204 5.378v6.02h-.006zM7.925 4.88c-1.127 0-1.928.77-1.928 1.815s.783 1.815 1.928 1.815c1.13 0 1.928-.77 1.928-1.815-.001-1.045-.798-1.815-1.928-1.815zm-1.748 15.572h3.496v-9.183H6.177v9.183z" fill-rule="nonzero" clip-rule="evenodd"/></svg>
+                        View LinkedIn
+                    </a>
+                    <input type="url" id="linkedinUrlInput" placeholder="Paste your LinkedIn URL here..." 
+                        class="w-full p-2 bg-gray-900 border border-gray-600 rounded-lg text-gray-300 text-sm focus:ring-indigo-500 focus:border-indigo-500" 
+                        value="https://linkedin.com/in/yourprofile" onchange="handleUrlInput(this.value, 'linkedin')">
+                </div>
+
+                <!-- 3: PowerPoint Presentation (Group PPT) - Upload Feature Added -->
+                <div class="bg-gray-700 p-6 rounded-lg text-center transition duration-300 hover:scale-[1.02] shadow-xl">
+                    <h3 class="text-xl font-bold text-white mb-4">3. Group PPT Presentation</h3>
+                    <p class="text-gray-400 mb-4 text-sm" id="pptStatus">No file uploaded.</p>
+                    <a href="#" id="pptLink" target="_blank" class="inline-flex items-center justify-center w-full px-4 py-3 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 transition duration-300 mb-3 disabled:opacity-50" style="pointer-events: none;">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9.25 21l3.5-3.5M10.25 7l3.5-3.5M12 21V3m0 0h5a2 2 0 012 2v14a2 2 0 01-2 2h-5m0-18H7a2 2 0 00-2 2v14a2 2 0 002 2h5"></path></svg>
+                        View Presentation
+                    </a>
+                    <label for="pptUpload" class="cursor-pointer inline-flex items-center justify-center w-full px-4 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition duration-300">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                        Upload PPT/PDF
+                    </label>
+                    <input type="file" id="pptUpload" class="hidden" accept=".pptx,.pdf,.doc,.docx" onchange="handleFileUpload(event, 'ppt')">
+                </div>
+
+                <!-- 5: Handwritten Assignment Scanned PDF - Upload Feature Added -->
+                <div class="bg-gray-700 p-6 rounded-lg text-center transition duration-300 hover:scale-[1.02] shadow-xl">
+                    <h3 class="text-xl font-bold text-white mb-4">5. Scanned Handwritten Assignment</h3>
+                    <p class="text-gray-400 mb-4 text-sm" id="pdfStatus">No file uploaded.</p>
+                    <a href="#" id="pdfLink" target="_blank" class="inline-flex items-center justify-center w-full px-4 py-3 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 transition duration-300 mb-3 disabled:opacity-50" style="pointer-events: none;">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        View Assignment
+                    </a>
+                    <label for="pdfUpload" class="cursor-pointer inline-flex items-center justify-center w-full px-4 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition duration-300">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                        Upload PDF
+                    </label>
+                    <input type="file" id="pdfUpload" class="hidden" accept=".pdf" onchange="handleFileUpload(event, 'pdf')">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-6 border-t border-gray-700 mt-12">
+            <p class="text-sm text-gray-500">&copy; 2024 E-Portfolio. Built with HTML & Tailwind CSS.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript for Data Population and Gemini API Integrations -->
+    <script>
+        // --- GEMINI API SETUP & UTILITIES ---
+        const apiKey = ""; 
+        const API_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models/";
+        
+        // Define global variables for Firebase (required by platform)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        /** Utility to convert Base64 string to ArrayBuffer (for TTS) */
+        const base64ToArrayBuffer = (base64) => {
+            const binary_string = window.atob(base64);
+            const len = binary_string.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binary_string.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        /** Utility to convert PCM audio data to WAV format (for TTS) */
+        const pcmToWav = (pcm16, sampleRate = 24000) => {
+            const numChannels = 1;
+            const bytesPerSample = 2;
+            const dataLength = pcm16.length * bytesPerSample;
+            const buffer = new ArrayBuffer(44 + dataLength);
+            const view = new DataView(buffer);
+
+            // Helper function to write a string to the DataView
+            function writeString(view, offset, str) {
+                for (let i = 0; i < str.length; i++) {
+                    view.setUint8(offset + i, str.charCodeAt(i));
+                }
+            }
+
+            // RIFF chunk descriptor
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + dataLength, true);
+            writeString(view, 8, 'WAVE');
+
+            // FMT sub-chunk
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);           // Sub-chunk size (16 for PCM)
+            view.setUint16(20, 1, true);            // Audio format (1 for PCM)
+            view.setUint16(22, numChannels, true);  // Number of channels
+            view.setUint32(24, sampleRate, true);   // Sample rate
+            view.setUint32(28, sampleRate * numChannels * bytesPerSample, true); // Byte rate
+            view.setUint16(32, numChannels * bytesPerSample, true); // Block align
+            view.setUint16(34, 16, true);           // Bits per sample
+
+            // DATA sub-chunk
+            writeString(view, 36, 'data');
+            view.setUint32(40, dataLength, true);   // Data size
+
+            // Write the PCM data
+            for (let i = 0; i < pcm16.length; i++) {
+                view.setInt16(44 + i * bytesPerSample, pcm16[i], true);
+            }
+
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+
+        /**
+         * Generic Fetch Wrapper with Exponential Backoff
+         */
+        async function fetchWithBackoff(url, options, maxRetries = 5) {
+            for (let attempt = 0; attempt < maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status === 429 && attempt < maxRetries - 1) {
+                        const delay = Math.pow(2, attempt) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue;
+                    }
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response;
+                } catch (error) {
+                    if (attempt === maxRetries - 1) throw error;
+                    // Log to console if needed, but not required by instructions
+                    const delay = Math.pow(2, attempt) * 1000 + Math.random() * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+        }
+
+
+        // --- FEATURE 1: ANALYZE LEARNINGS (LLM) ---
+        async function analyzeLearnings() {
+            const summaryOutput = document.getElementById('summaryOutput');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const summaryText = document.getElementById('summaryText');
+            const summarySources = document.getElementById('summarySources');
+            const analyzeButton = document.getElementById('analyzeButton');
+            
+            summaryOutput.classList.remove('hidden');
+            loadingIndicator.classList.remove('hidden');
+            summaryText.textContent = '';
+            summarySources.textContent = '';
+            analyzeButton.disabled = true;
+
+            // Check if learnings are present
+            if (userLearningsData.length === 0) {
+                summaryOutput.classList.remove('hidden');
+                loadingIndicator.classList.add('hidden');
+                summaryText.textContent = 'Please add your learnings first using the "Add/Edit Your Learnings" button.';
+                analyzeButton.disabled = false;
+                return;
+            }
+
+            const learnings = userLearningsData.join('\n- ');
+            const systemPrompt = "You are a professional portfolio analyst. Analyze the provided list of 50 lab learnings. Summarize the user's technical and soft skills into a concise, three-paragraph professional summary suitable for a resume or LinkedIn profile. Use clear headings for each paragraph (e.g., 'Technical Proficiency', 'Analytical and Soft Skills', 'Hands-on Experience'). Do not use markdown headers (# or ##).";
+            
+            const userQuery = `Analyze the following 50 key learnings:\n\n- ${learnings}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                tools: [{ "google_search": {} }], // Use grounding for general knowledge on lab concepts
+            };
+
+            const url = `${API_BASE_URL}gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetchWithBackoff(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    let text = candidate.content.parts[0].text;
+                    // Replace single newlines with a break for resume formatting, and double newlines with two breaks
+                    text = text.replace(/\n\n/g, '\n\n').replace(/\n/g, '\n');
+                    summaryText.textContent = text;
+                    
+                    // Display sources (optional for this grounded call, but good practice)
+                    let sources = [];
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => attribution.web?.title)
+                            .filter(title => title);
+                        if (sources.length > 0) {
+                            summarySources.textContent = 'Sources: ' + Array.from(new Set(sources)).join(', ');
+                        }
+                    }
+
+                } else {
+                    summaryText.textContent = "Error: Could not generate summary. Please check the API response structure.";
+                }
+
+            } catch (error) {
+                console.error("LLM API Error:", error);
+                summaryText.textContent = `An error occurred while analyzing the learnings: ${error.message}`;
+            } finally {
+                loadingIndicator.classList.add('hidden');
+                analyzeButton.disabled = false;
+            }
+        }
+
+        // --- FEATURE 2: READ INTRODUCTION (TTS) ---
+        async function readIntroduction() {
+            const ttsButton = document.getElementById('ttsButton');
+            const ttsAudioPlayer = document.getElementById('ttsAudioPlayer');
+            const ttsStatus = document.getElementById('ttsStatus');
+            
+            const introText = "Hello! My name is [Your Name], and I am excited to present my professional e-portfolio. This collection showcases my core technical skills, hands-on lab experience, and dedication to professional development, covering everything from network configuration to object-oriented programming. Thank you for viewing my work.";
+            
+            ttsAudioPlayer.classList.add('hidden');
+            ttsStatus.classList.remove('hidden');
+            ttsButton.disabled = true;
+
+            const payload = {
+                contents: [{ parts: [{ text: introText }] }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Kore" } // A firm, professional voice
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+            
+            const url = `${API_BASE_URL}gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetchWithBackoff(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    // Extract sample rate from mimeType (e.g., audio/L16;rate=24000)
+                    const sampleRateMatch = mimeType.match(/rate=(\d+)/);
+                    const sampleRate = sampleRateMatch ? parseInt(sampleRateMatch[1], 10) : 24000;
+                    
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    const pcm16 = new Int16Array(pcmData);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    
+                    ttsAudioPlayer.src = audioUrl;
+                    ttsAudioPlayer.classList.remove('hidden');
+                    ttsAudioPlayer.play();
+                } else {
+                    console.error("TTS API Error: Invalid response format or missing audio data.");
+                }
+            } catch (error) {
+                console.error("TTS API Error:", error);
+            } finally {
+                ttsStatus.classList.add('hidden');
+                ttsButton.disabled = false;
+            }
+        }
+
+
+        // --- LEARNINGS DATA & INITIAL POPULATION ---
+        let userLearningsData = []; // Global variable to hold user's learnings
+
+        function toggleEditor() {
+            document.getElementById('learningsEditor').classList.toggle('hidden');
+        }
+
+        function saveLearnings() {
+            const input = document.getElementById('learningsInput');
+            const container = document.getElementById('learnings-container');
+            const statusEl = document.getElementById('learningsStatus');
+            
+            // Clear existing learnings
+            container.innerHTML = '';
+            
+            // Parse text, filter empty lines, trim whitespace
+            const lines = input.value.split('\n')
+                                     .map(line => line.trim())
+                                     .filter(line => line !== '');
+            
+            // Update global variable
+            userLearningsData = lines;
+            
+            // Populate the list
+            userLearningsData.forEach((learning, index) => {
+                const itemDiv = document.createElement('div');
+                // Added hover:border-indigo-400 and hover:shadow-xl for better visual feedback
+                itemDiv.className = 'bg-gray-700 p-4 rounded-lg flex items-start space-x-3 transition duration-300 hover:bg-gray-600 hover:border hover:border-indigo-400 hover:shadow-xl';
+                
+                const numberSpan = document.createElement('span');
+                numberSpan.className = 'text-indigo-400 font-bold text-lg';
+                numberSpan.textContent = `${index + 1}.`;
+                
+                const textP = document.createElement('p');
+                textP.className = 'text-gray-300';
+                textP.textContent = learning; 
+                
+                itemDiv.appendChild(numberSpan);
+                itemDiv.appendChild(textP);
+                container.appendChild(itemDiv);
+            });
+            
+            // Show a status message
+            statusEl.textContent = `Successfully loaded ${userLearningsData.length} learnings.`;
+            setTimeout(() => { statusEl.textContent = ''; }, 3000);
+
+            // Hide editor after saving
+            toggleEditor();
+        }
+
+
+        // --- DOCUMENT & LINK REPOSITORY FEATURES (3, 4, 5) ---
+
+        /**
+         * Handles the URL input for the LinkedIn profile.
+         * @param {string} url - The new LinkedIn URL entered by the user.
+         * @param {string} type - 'linkedin'
+         */
+        function handleUrlInput(url, type) {
+            if (type === 'linkedin') {
+                const linkEl = document.getElementById('linkedinLink');
+                const statusEl = document.getElementById('linkedinStatus');
+                
+                // Basic validation for URL format
+                if (url && (url.startsWith('http') || url.startsWith('https')) && url.includes('linkedin.com')) {
+                    linkEl.href = url;
+                    linkEl.classList.remove('opacity-50');
+                    linkEl.style.pointerEvents = 'auto'; // Ensure it's clickable
+                    statusEl.textContent = `Link updated successfully.`;
+                } else {
+                    // Revert to placeholder if input is cleared or invalid
+                    linkEl.href = 'https://linkedin.com/in/yourprofile';
+                    linkEl.classList.add('opacity-50');
+                    linkEl.style.pointerEvents = 'none'; // Make it unclickable
+                    statusEl.textContent = 'Invalid URL. Please paste a valid LinkedIn link.';
+                }
+            }
+        }
+
+
+        /**
+         * Handles file uploads for PPT and PDF assignments.
+         * @param {Event} event - The file change event.
+         * @param {string} type - 'ppt' or 'pdf'
+         */
+        function handleFileUpload(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const linkEl = document.getElementById(`${type}Link`);
+            const statusEl = document.getElementById(`${type}Status`);
+            
+            // Create a local object URL for the file to make it viewable/downloadable
+            const fileURL = URL.createObjectURL(file);
+
+            linkEl.href = fileURL;
+            linkEl.textContent = `View ${file.name.length > 25 ? file.name.substring(0, 22) + '...' : file.name}`;
+            linkEl.classList.remove('opacity-50');
+            linkEl.style.pointerEvents = 'auto'; // Make it clickable
+
+            if (type === 'ppt') {
+                statusEl.textContent = `PPT/File uploaded: ${file.name}`;
+            } else if (type === 'pdf') {
+                statusEl.textContent = `PDF uploaded: ${file.name}`;
+            }
+
+            // Clean up the URL when the window closes to prevent memory leaks (optional, but good practice)
+            window.addEventListener('beforeunload', () => {
+                URL.revokeObjectURL(fileURL);
+            });
+        }
+
+
+        // --- LOCAL FILE UPLOADS & OTHER DYNAMIC CONTENT ---
+        document.addEventListener('DOMContentLoaded', (event) => {
+            // Video Upload Handler
+            document.getElementById('videoUpload').addEventListener('change', function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const videoPlayer = document.getElementById('videoPlayer');
+                    const fileURL = URL.createObjectURL(file);
+                    videoPlayer.src = fileURL;
+                    videoPlayer.load();
+                }
+            });
+
+            // Automatically call saveLearnings to populate the grid with initial data
+            saveLearnings();
+        });
+
+    </script>
+</body>
+</html>
